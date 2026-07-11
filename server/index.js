@@ -8,7 +8,13 @@ dotenv.config();
 const app = express();
 app.use(
   cors({
-    origin: "https://doc-mind-ai-kappa.vercel.app",
+    origin: [
+      "https://doc-mind-ai-kappa.vercel.app",
+      "https://doc-mind-7hn6hduik-24roshans-projects.vercel.app",
+      "http://localhost:5173",
+    ],
+    methods: ["GET", "POST"],
+    credentials: true,
   }),
 );
 app.use(express.json());
